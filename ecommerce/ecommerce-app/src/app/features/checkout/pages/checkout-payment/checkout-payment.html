@@ -1,1 +1,93 @@
-<p>checkout-payment works!</p>
+<div class="checkout-container">
+  <app-checkout-stepper [activeStep]="4"></app-checkout-stepper>
+
+  <h2>Pagamento</h2>
+
+  <div *ngIf="loading" class="loading-box">Confirmando valores no servidor...</div>
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+  <div *ngIf="infoMessage" class="alert-success">{{ infoMessage }}</div>
+
+  <div *ngIf="!loading && summary" class="payment-layout">
+    <div class="payment-methods">
+      <mat-card class="method-card">
+        <mat-card-header>
+          <mat-card-title>Escolha a forma de pagamento</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-radio-group [(ngModel)]="paymentMethod" class="radio-stack">
+            <mat-radio-button value="CREDIT_CARD">Cartão de Crédito</mat-radio-button>
+            <mat-radio-button value="PIX">PIX (Aprovação imediata)</mat-radio-button>
+            <mat-radio-button value="BOLETO">Boleto Bancário</mat-radio-button>
+          </mat-radio-group>
+
+          <form *ngIf="paymentMethod === 'CREDIT_CARD'" [formGroup]="cardForm" class="card-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Número do Cartão (16 dígitos)</mat-label>
+              <input matInput formControlName="cardNumber" maxlength="16" placeholder="4111111111111111">
+              <mat-error *ngIf="cardForm.get('cardNumber')?.invalid">Informe 16 dígitos numéricos</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Nome Impresso no Cartão</mat-label>
+              <input matInput formControlName="cardHolder">
+              <mat-error *ngIf="cardForm.get('cardHolder')?.invalid">Nome obrigatório</mat-error>
+            </mat-form-field>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Validade (MM/AA)</mat-label>
+                <input matInput formControlName="expiry" maxlength="5" placeholder="12/28">
+                <mat-error *ngIf="cardForm.get('expiry')?.invalid">Formato MM/AA</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>CVV</mat-label>
+                <input matInput formControlName="cvv" maxlength="4" placeholder="123">
+                <mat-error *ngIf="cardForm.get('cvv')?.invalid">3 ou 4 dígitos</mat-error>
+              </mat-form-field>
+            </div>
+          </form>
+
+          <div *ngIf="paymentMethod === 'PIX'" class="method-note">
+            O QR Code PIX será gerado após a confirmação do pedido.
+          </div>
+
+          <div *ngIf="paymentMethod === 'BOLETO'" class="method-note">
+            O boleto bancário vence em 3 dias úteis após a emissão.
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="payment-summary">
+      <mat-card class="summary-card">
+        <mat-card-header>
+          <mat-card-title>Resumo do Pedido</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span>{{ summary.subtotal | currency:'BRL' }}</span>
+          </div>
+          <div class="summary-line">
+            <span>Frete ({{ summary.selectedShipping.name }})</span>
+            <span>{{ summary.shippingCost === 0 ? 'Grátis' : (summary.shippingCost | currency:'BRL') }}</span>
+          </div>
+          <mat-divider></mat-divider>
+          <div class="summary-line total">
+            <span>Total a Pagar</span>
+            <span>{{ summary.total | currency:'BRL' }}</span>
+          </div>
+        </mat-card-content>
+        <mat-card-actions class="summary-actions">
+          <button mat-raised-button color="primary" class="full-width" (click)="confirmCheckout()">
+            Confirmar Pagamento
+          </button>
+          <button mat-stroked-button class="full-width" routerLink="/checkout/review">
+            Voltar à Revisão
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

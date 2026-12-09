@@ -1,0 +1,86 @@
+.checkout-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px;
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 1.75rem;
+  }
+}
+
+.address-banner {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  background-color: #eef2ff;
+  font-size: 0.95rem;
+}
+
+.alert-error {
+  padding: 14px 16px;
+  border-radius: 6px;
+  background-color: #ffebee;
+  color: #c62828;
+  margin-bottom: 16px;
+}
+
+.mt-10 {
+  margin-top: 10px;
+}
+
+.loading-box {
+  padding: 40px;
+  text-align: center;
+  color: #666;
+}
+
+.radio-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.selectable-card {
+  padding: 16px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease;
+
+  &.selected {
+    border-color: #3f51b5;
+    background-color: #f5f7ff;
+  }
+}
+
+.shipping-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.shipping-info {
+  margin-left: 8px;
+
+  .subline {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+}
+
+.shipping-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #333;
+
+  &.free {
+    color: #2e7d32;
+  }
+}
+
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+}

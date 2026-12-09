@@ -1,1 +1,110 @@
-<p>checkout-address works!</p>
+<div class="checkout-container">
+  <app-checkout-stepper [activeStep]="1"></app-checkout-stepper>
+
+  <h2>Endereço de Entrega</h2>
+
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+  <div *ngIf="loading" class="loading-box">Carregando endereços...</div>
+
+  <div *ngIf="!loading" class="checkout-section">
+    <div *ngIf="addresses.length > 0" class="address-list">
+      <mat-radio-group [(ngModel)]="selectedAddressId" class="radio-stack">
+        <mat-card
+          *ngFor="let addr of addresses"
+          class="selectable-card"
+          [class.selected]="selectedAddressId === addr.id"
+          (click)="selectedAddressId = addr.id">
+          <mat-radio-button [value]="addr.id">
+            <div class="address-info">
+              <strong>{{ addr.street }}, {{ addr.number }}</strong>
+              <span *ngIf="addr.complement"> - {{ addr.complement }}</span>
+              <div class="subline">
+                {{ addr.neighborhood }} — {{ addr.city }}/{{ addr.state }} | CEP: {{ addr.zipCode }}
+              </div>
+            </div>
+          </mat-radio-button>
+        </mat-card>
+      </mat-radio-group>
+    </div>
+
+    <div class="new-address-toggle">
+      <button mat-stroked-button color="primary" type="button" (click)="toggleNewForm()">
+        <mat-icon>{{ showNewForm ? 'close' : 'add' }}</mat-icon>
+        {{ showNewForm ? 'Cancelar novo endereço' : 'Cadastrar novo endereço' }}
+      </button>
+    </div>
+
+    <mat-card *ngIf="showNewForm" class="form-card">
+      <mat-card-header>
+        <mat-card-title>Novo Endereço</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="addressForm" (ngSubmit)="saveNewAddress()" class="address-form">
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>CEP</mat-label>
+              <input matInput formControlName="zipCode" placeholder="01001-000">
+              <mat-error *ngIf="addressForm.get('zipCode')?.invalid">Informe um CEP válido</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="grow-2">
+              <mat-label>Rua / Avenida</mat-label>
+              <input matInput formControlName="street">
+              <mat-error *ngIf="addressForm.get('street')?.invalid">Rua obrigatória</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="small-field">
+              <mat-label>Número</mat-label>
+              <input matInput formControlName="number">
+              <mat-error *ngIf="addressForm.get('number')?.invalid">Obrigatório</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Complemento (opcional)</mat-label>
+              <input matInput formControlName="complement" placeholder="Apto, bloco...">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Bairro</mat-label>
+              <input matInput formControlName="neighborhood">
+              <mat-error *ngIf="addressForm.get('neighborhood')?.invalid">Bairro obrigatório</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="grow-2">
+              <mat-label>Cidade</mat-label>
+              <input matInput formControlName="city">
+              <mat-error *ngIf="addressForm.get('city')?.invalid">Cidade obrigatória</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="small-field">
+              <mat-label>UF</mat-label>
+              <input matInput formControlName="state" maxlength="2" placeholder="SP">
+              <mat-error *ngIf="addressForm.get('state')?.invalid">UF (2 letras)</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-actions">
+            <button mat-raised-button color="accent" type="submit" [disabled]="saving">
+              {{ saving ? 'Salvando...' : 'Salvar Endereço' }}
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="wizard-actions">
+      <button mat-stroked-button routerLink="/cart">Voltar ao Carrinho</button>
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="!selectedAddressId"
+        (click)="continueToShipping()">
+        Continuar para o Frete
+      </button>
+    </div>
+  </div>
+</div>

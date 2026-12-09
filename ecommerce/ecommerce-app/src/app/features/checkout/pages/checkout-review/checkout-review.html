@@ -1,1 +1,97 @@
-<p>checkout-review works!</p>
+<div class="checkout-container">
+  <app-checkout-stepper [activeStep]="3"></app-checkout-stepper>
+
+  <h2>Revisão do Pedido</h2>
+
+  <div *ngIf="loading" class="loading-box">Validando estoque e recalculando valores...</div>
+
+  <div *ngIf="!loading && errorMessage" class="alert-error">
+    <strong>Não foi possível prosseguir com o checkout:</strong> {{ errorMessage }}
+    <div class="mt-12">
+      <button mat-raised-button color="primary" routerLink="/cart">Revisar Carrinho</button>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && summary" class="review-layout">
+    <div class="review-details">
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>Endereço de Entrega</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>
+            {{ summary.address.street }}, {{ summary.address.number }}
+            <span *ngIf="summary.address.complement"> - {{ summary.address.complement }}</span>
+          </p>
+          <p>
+            {{ summary.address.neighborhood }} — {{ summary.address.city }}/{{ summary.address.state }}
+          </p>
+          <p>CEP: {{ summary.address.zipCode }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>Modalidade de Frete</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p><strong>{{ summary.selectedShipping.name }}</strong></p>
+          <p>
+            {{ summary.selectedShipping.description }} — Prazo:
+            {{ summary.selectedShipping.estimatedDays }}
+            {{ summary.selectedShipping.estimatedDays === 1 ? 'dia útil' : 'dias úteis' }}
+          </p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>Itens do Pedido</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="item-row" *ngFor="let item of summary.items">
+            <img [src]="item.imageUrl || 'https://via.placeholder.com/64'" [alt]="item.productName">
+            <div class="item-meta">
+              <strong>{{ item.productName }}</strong>
+              <div class="subline">
+                {{ item.quantity }} x {{ item.unitPrice | currency:'BRL' }}
+              </div>
+            </div>
+            <div class="item-subtotal">{{ item.subtotal | currency:'BRL' }}</div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="review-summary">
+      <mat-card class="summary-card">
+        <mat-card-header>
+          <mat-card-title>Resumo Financeiro</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="summary-line">
+            <span>Subtotal dos itens</span>
+            <span>{{ summary.subtotal | currency:'BRL' }}</span>
+          </div>
+          <div class="summary-line">
+            <span>Frete</span>
+            <span>{{ summary.shippingCost === 0 ? 'Grátis' : (summary.shippingCost | currency:'BRL') }}</span>
+          </div>
+          <mat-divider></mat-divider>
+          <div class="summary-line total">
+            <span>Total</span>
+            <span>{{ summary.total | currency:'BRL' }}</span>
+          </div>
+        </mat-card-content>
+        <mat-card-actions class="summary-actions">
+          <button mat-raised-button color="primary" class="full-width" (click)="proceedToPayment()">
+            Ir para Pagamento
+          </button>
+          <button mat-stroked-button class="full-width" routerLink="/checkout/shipping">
+            Alterar Frete
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

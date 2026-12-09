@@ -1,0 +1,58 @@
+<div class="checkout-container">
+  <app-checkout-stepper [activeStep]="2"></app-checkout-stepper>
+
+  <h2>Opções de Frete</h2>
+
+  <mat-card *ngIf="address" class="address-banner">
+    <strong>Entregar em:</strong>
+    {{ address.street }}, {{ address.number }}
+    <span *ngIf="address.complement"> - {{ address.complement }}</span>
+    — {{ address.neighborhood }}, {{ address.city }}/{{ address.state }} ({{ address.zipCode }})
+  </mat-card>
+
+  <div *ngIf="errorMessage" class="alert-error">
+    {{ errorMessage }}
+    <div class="mt-10">
+      <button mat-button color="primary" routerLink="/cart">Voltar ao Carrinho</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-box">Calculando opções de frete...</div>
+
+  <div *ngIf="!loading && shippingOptions.length > 0">
+    <mat-radio-group [(ngModel)]="selectedCode" class="radio-stack">
+      <mat-card
+        *ngFor="let option of shippingOptions"
+        class="selectable-card"
+        [class.selected]="selectedCode === option.code"
+        (click)="selectedCode = option.code">
+        <div class="shipping-row">
+          <mat-radio-button [value]="option.code">
+            <div class="shipping-info">
+              <strong>{{ option.name }}</strong>
+              <div class="subline">
+                {{ option.description }} • Prazo estimado: {{ option.estimatedDays }}
+                {{ option.estimatedDays === 1 ? 'dia útil' : 'dias úteis' }}
+              </div>
+            </div>
+          </mat-radio-button>
+
+          <span class="shipping-price" [class.free]="option.price === 0">
+            {{ option.price === 0 ? 'Grátis' : (option.price | currency:'BRL') }}
+          </span>
+        </div>
+      </mat-card>
+    </mat-radio-group>
+
+    <div class="wizard-actions">
+      <button mat-stroked-button routerLink="/checkout/address">Voltar ao Endereço</button>
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="!selectedCode"
+        (click)="continueToReview()">
+        Continuar para Revisão
+      </button>
+    </div>
+  </div>
+</div>
