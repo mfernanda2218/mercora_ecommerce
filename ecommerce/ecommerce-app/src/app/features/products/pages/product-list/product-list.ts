@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 
 import { ProductService } from '../../services/product.service';
 import { CategoryService } from '../../services/category.service';
-import { Product, Category } from '../../../core/models/catalog.models';
+import { Product, Category } from '../../../../core/models/catalog.models';
 
 @Component({
   selector: 'app-product-list',

@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 
 import { CartService } from '../../services/cart.service';
-import { Cart } from '../../../core/models/cart.models';
+import { Cart } from '../../../../core/models/cart.models';
 
 @Component({
   selector: 'app-cart',

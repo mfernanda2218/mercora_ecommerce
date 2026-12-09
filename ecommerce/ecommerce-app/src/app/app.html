@@ -3,7 +3,14 @@
   <nav class="nav-links">
     <a routerLink="/products">Catálogo</a>
     <a routerLink="/cart">Carrinho</a>
-    <a routerLink="/account">Minha Conta</a>
+    <a routerLink="/checkout">Checkout</a>
+    <ng-container *ngIf="authService.currentUser$ | async as user; else loginLink">
+      <a routerLink="/account">Olá, {{ user.firstName }}</a>
+      <a href="javascript:void(0)" (click)="logout()">Sair</a>
+    </ng-container>
+    <ng-template #loginLink>
+      <a routerLink="/login">Entrar</a>
+    </ng-template>
   </nav>
 </header>
 

@@ -6,7 +6,7 @@
   <div *ngIf="!loading && cart">
     <div *ngIf="cart.items.length === 0" class="empty-cart">
       <p>O seu carrinho está vazio.</p>
-      <button mat-raised-color="primary" routerLink="/products">Continuar Comprando</button>
+      <button mat-raised-button color="primary" routerLink="/products">Continuar Comprando</button>
     </div>
 
     <div *ngIf="cart.items.length > 0" class="cart-content">
@@ -51,7 +51,7 @@
             </div>
           </mat-card-content>
           <mat-card-actions>
-            <button mat-raised-color="primary" class="full-width" routerLink="/checkout">Finalizar Compra</button>
+            <button mat-raised-button color="primary" class="full-width" routerLink="/checkout">Finalizar Compra</button>
             <button mat-button color="warn" class="full-width mt-10" (click)="clearCart()">Esvaziar Carrinho</button>
           </mat-card-actions>
         </mat-card>

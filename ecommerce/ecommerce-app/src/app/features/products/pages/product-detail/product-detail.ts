@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { ProductService } from '../../services/product.service';
-import { Product } from '../../../core/models/catalog.models';
+import { Product } from '../../../../core/models/catalog.models';
 
 @Component({
   selector: 'app-product-detail',
