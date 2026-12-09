@@ -1,5 +1,6 @@
 package com.mercora.ecommerce.addresses.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mercora.ecommerce.users.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -22,6 +23,7 @@ public class Address {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonIgnore
     private User user;
 
     @Column(nullable = false)

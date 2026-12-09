@@ -1,17 +1,20 @@
 package com.mercora.ecommerce.checkout.dto;
 
 import com.mercora.ecommerce.addresses.entity.Address;
-import com.mercora.ecommerce.cart.entity.Cart;
 import lombok.Builder;
 import lombok.Data;
 
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.UUID;
 
 @Data
 @Builder
 public class CheckoutSummaryResponse {
-    private Cart cart;
+    private UUID cartId;
+    private List<CheckoutItemDto> items;
     private Address address;
+    private ShippingOptionDto selectedShipping;
     private BigDecimal subtotal;
     private BigDecimal shippingCost;
     private BigDecimal total;
