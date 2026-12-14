@@ -1,0 +1,35 @@
+<div class="orders-container">
+  <h2>Meus Pedidos</h2>
+
+  <div *ngIf="loading" class="loading-box">Carregando pedidos...</div>
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+
+  <div *ngIf="!loading && !errorMessage && orders.length === 0" class="empty-box">
+    <p>Você ainda não fez nenhum pedido.</p>
+    <a mat-raised-button color="primary" routerLink="/products">Ver produtos</a>
+  </div>
+
+  <div *ngIf="!loading && orders.length > 0" class="orders-list">
+    <mat-card *ngFor="let order of orders" class="order-card">
+      <mat-card-header>
+        <mat-card-title>Pedido #{{ order.id.substring(0, 8) }}</mat-card-title>
+        <mat-card-subtitle *ngIf="order.createdAt">
+          {{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="order-summary">
+          <span>{{ order.items.length }} {{ order.items.length === 1 ? 'item' : 'itens' }}</span>
+          <span class="order-total">{{ order.total | currency:'BRL' }}</span>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <span [class]="'status-chip ' + statusClass(order.status)">
+          {{ order.status | orderStatus }}
+        </span>
+        <span class="spacer"></span>
+        <a mat-button color="primary" [routerLink]="['/orders', order.id]">Detalhes</a>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

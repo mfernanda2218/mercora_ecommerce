@@ -5,6 +5,7 @@
     <a routerLink="/cart">Carrinho</a>
     <a routerLink="/checkout">Checkout</a>
     <ng-container *ngIf="authService.currentUser$ | async as user; else loginLink">
+      <a routerLink="/orders">Pedidos</a>
       <a routerLink="/account">Olá, {{ user.firstName }}</a>
       <a href="javascript:void(0)" (click)="logout()">Sair</a>
     </ng-container>

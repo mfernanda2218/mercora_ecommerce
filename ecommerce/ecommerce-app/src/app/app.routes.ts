@@ -46,6 +46,20 @@ export const routes: Routes = [
     ]
   },
   {
+    path: 'orders',
+    canActivate: [authGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./features/orders/pages/order-list/order-list').then(m => m.OrderList)
+      },
+      {
+        path: ':id',
+        loadComponent: () => import('./features/orders/pages/order-detail/order-detail').then(m => m.OrderDetail)
+      }
+    ]
+  },
+  {
     path: 'admin/products',
     loadComponent: () => import('./features/admin/pages/admin-product-list/admin-product-list').then(m => m.AdminProductList)
   },

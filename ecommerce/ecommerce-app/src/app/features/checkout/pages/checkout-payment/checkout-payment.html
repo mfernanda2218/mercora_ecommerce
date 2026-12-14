@@ -80,8 +80,8 @@
           </div>
         </mat-card-content>
         <mat-card-actions class="summary-actions">
-          <button mat-raised-button color="primary" class="full-width" (click)="confirmCheckout()">
-            Confirmar Pagamento
+          <button mat-raised-button color="primary" class="full-width" (click)="confirmCheckout()" [disabled]="submitting">
+            {{ submitting ? 'Processando...' : 'Confirmar Pagamento' }}
           </button>
           <button mat-stroked-button class="full-width" routerLink="/checkout/review">
             Voltar à Revisão

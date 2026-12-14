@@ -11,6 +11,8 @@ import { MatDividerModule } from '@angular/material/divider';
 
 import { CheckoutService } from '../../services/checkout';
 import { CheckoutSummaryResponse } from '../../../../core/models/checkout.models';
+import { PlaceOrderRequest } from '../../../../core/models/order.models';
+import { OrderService } from '../../../orders/services/order.service';
 import { CheckoutStepper } from '../../components/checkout-stepper/checkout-stepper';
 
 @Component({
@@ -37,12 +39,14 @@ export class CheckoutPayment implements OnInit {
   paymentMethod: 'CREDIT_CARD' | 'PIX' | 'BOLETO' = 'CREDIT_CARD';
   cardForm: FormGroup;
   loading = true;
+  submitting = false;
   errorMessage = '';
   infoMessage = '';
 
   constructor(
     private fb: FormBuilder,
     private checkoutService: CheckoutService,
+    private orderService: OrderService,
     private router: Router
   ) {
     this.cardForm = this.fb.group({
@@ -89,13 +93,39 @@ export class CheckoutPayment implements OnInit {
       return;
     }
 
-    if (!this.summary) {
+    const state = this.checkoutService.getSnapshot();
+    if (!this.summary || !state.selectedAddress) {
       this.errorMessage = 'Resumo do pedido indisponível.';
       return;
     }
 
-    this.infoMessage =
-      `Pagamento (${this.paymentMethod}) validado para o total de R$ ${this.summary.total.toFixed(2)}. ` +
-      `A criação do pedido (POST /api/orders) será conectada na Sprint 7.`;
+    const request: PlaceOrderRequest = {
+      addressId: state.selectedAddress.id,
+      shippingMethod: state.selectedShipping?.code,
+      paymentMethod: this.paymentMethod
+    };
+
+    if (this.paymentMethod === 'CREDIT_CARD') {
+      const card = this.cardForm.value;
+      request.cardNumber = card.cardNumber;
+      request.cardHolder = card.cardHolder;
+      request.cardExpiry = card.expiry;
+      request.cardCvv = card.cvv;
+    }
+
+    this.submitting = true;
+    this.errorMessage = '';
+
+    this.orderService.placeOrder(request).subscribe({
+      next: (order) => {
+        this.submitting = false;
+        this.checkoutService.clearState();
+        this.router.navigate(['/orders', order.id]);
+      },
+      error: (err) => {
+        this.submitting = false;
+        this.errorMessage = err?.error?.message || 'Não foi possível concluir o pedido. Tente novamente.';
+      }
+    });
   }
 }

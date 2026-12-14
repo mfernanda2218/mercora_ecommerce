@@ -1,0 +1,112 @@
+<div class="order-detail-container">
+  <div *ngIf="loading" class="loading-box">Carregando pedido...</div>
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+
+  <ng-container *ngIf="!loading && order">
+    <div class="order-header">
+      <div>
+        <h2>Pedido #{{ order.id.substring(0, 8) }}</h2>
+        <p class="order-date" *ngIf="order.createdAt">
+          Realizado em {{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}
+        </p>
+      </div>
+      <span [class]="'status-chip ' + statusClass(order.status)">
+        {{ order.status | orderStatus }}
+      </span>
+    </div>
+
+    <div *ngIf="order.status === 'PAID'" class="alert-success">
+      Pagamento aprovado! Seu pedido foi confirmado.
+    </div>
+    <div *ngIf="order.status === 'PAYMENT_FAILED'" class="alert-error">
+      O pagamento deste pedido foi recusado. Verifique os dados ou tente outro método.
+    </div>
+
+    <div class="order-layout">
+      <div class="order-main">
+        <mat-card class="section-card">
+          <mat-card-header>
+            <mat-card-title>Itens do pedido</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div *ngFor="let item of order.items" class="order-item">
+              <div class="item-info">
+                <span class="item-name">{{ item.productName }}</span>
+                <span class="item-qty">{{ item.quantity }}x {{ item.unitPrice | currency:'BRL' }}</span>
+              </div>
+              <span class="item-subtotal">{{ item.subtotal | currency:'BRL' }}</span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="section-card">
+          <mat-card-header>
+            <mat-card-title>Pagamento</mat-card-title>
+          </mat-card-header>
+          <mat-card-content *ngIf="order.payment; else noPayment">
+            <div class="info-line">
+              <span>Forma de pagamento</span>
+              <span>{{ paymentMethodLabel(order.payment.method) }}</span>
+            </div>
+            <div class="info-line">
+              <span>Status</span>
+              <span>{{ paymentStatusLabel(order.payment.status) }}</span>
+            </div>
+            <div class="info-line" *ngIf="order.payment.transactionId">
+              <span>Transação</span>
+              <span>{{ order.payment.transactionId }}</span>
+            </div>
+          </mat-card-content>
+          <ng-template #noPayment>
+            <mat-card-content>
+              <p class="muted">Informações de pagamento indisponíveis.</p>
+            </mat-card-content>
+          </ng-template>
+        </mat-card>
+      </div>
+
+      <div class="order-side">
+        <mat-card class="section-card">
+          <mat-card-header>
+            <mat-card-title>Entrega</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="info-line" *ngIf="order.shippingName">
+              <span>Modalidade</span>
+              <span>{{ order.shippingName }}</span>
+            </div>
+            <p class="address-block" *ngIf="order.address">
+              {{ order.address.street }}, {{ order.address.number }}
+              <span *ngIf="order.address.complement"> - {{ order.address.complement }}</span><br>
+              {{ order.address.neighborhood }} - {{ order.address.city }}/{{ order.address.state }}<br>
+              CEP {{ order.address.zipCode }}
+            </p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="section-card">
+          <mat-card-header>
+            <mat-card-title>Resumo</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span>{{ order.subtotal | currency:'BRL' }}</span>
+            </div>
+            <div class="summary-line">
+              <span>Frete</span>
+              <span>{{ order.shippingCost === 0 ? 'Grátis' : (order.shippingCost | currency:'BRL') }}</span>
+            </div>
+            <mat-divider></mat-divider>
+            <div class="summary-line total">
+              <span>Total</span>
+              <span>{{ order.total | currency:'BRL' }}</span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <a mat-stroked-button routerLink="/orders" class="back-link">Voltar aos pedidos</a>
+      </div>
+    </div>
+  </ng-container>
+</div>
