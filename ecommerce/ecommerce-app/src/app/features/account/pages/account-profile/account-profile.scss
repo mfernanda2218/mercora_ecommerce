@@ -1,0 +1,41 @@
+.profile-page {
+  h3 {
+    margin: 0 0 16px;
+    font-size: 1.3rem;
+  }
+}
+
+.alert-error {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: #ffebee;
+  color: #c62828;
+  margin-bottom: 16px;
+}
+
+.alert-success {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  margin-bottom: 16px;
+}
+
+.profile-card {
+  padding: 16px;
+  max-width: 480px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.muted {
+  color: #888;
+}

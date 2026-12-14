@@ -1,0 +1,52 @@
+<div class="dashboard">
+  <h3 *ngIf="firstName">Olá, {{ firstName }}!</h3>
+  <h3 *ngIf="!firstName">Olá!</h3>
+
+  <div class="stats-grid" *ngIf="stats">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <span class="stat-value">{{ stats.totalOrders }}</span>
+        <span class="stat-label">Pedidos</span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <span class="stat-value">{{ stats.inProgressOrders }}</span>
+        <span class="stat-label">Em andamento</span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <span class="stat-value">{{ stats.deliveredOrders }}</span>
+        <span class="stat-label">Entregues</span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="recent-card">
+    <mat-card-header>
+      <mat-card-title>Pedidos recentes</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="loading" class="muted">Carregando...</div>
+      <div *ngIf="!loading && recentOrders.length === 0" class="muted">
+        Nenhum pedido ainda. <a routerLink="/products">Ver produtos</a>
+      </div>
+      <div *ngFor="let order of recentOrders" class="recent-order">
+        <div class="recent-order-info">
+          <a [routerLink]="['/account/orders', order.id]">Pedido #{{ order.id.substring(0, 8) }}</a>
+          <span class="muted" *ngIf="order.createdAt">{{ order.createdAt | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="recent-order-right">
+          <span [class]="'status-chip ' + statusClass(order.status)">
+            {{ order.status | orderStatus }}
+          </span>
+          <span class="recent-total">{{ order.total | currency:'BRL' }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+    <mat-card-actions *ngIf="recentOrders.length > 0">
+      <a mat-button color="primary" routerLink="/account/orders">Ver todos os pedidos</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

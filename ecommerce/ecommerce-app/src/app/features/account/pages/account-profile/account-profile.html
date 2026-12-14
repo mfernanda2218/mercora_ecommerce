@@ -1,0 +1,34 @@
+<div class="profile-page">
+  <h3>Meu Perfil</h3>
+
+  <div *ngIf="loading" class="muted">Carregando...</div>
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="alert-success">{{ successMessage }}</div>
+
+  <mat-card *ngIf="!loading && profile" class="profile-card">
+    <mat-card-content>
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="profile-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nome</mat-label>
+          <input matInput formControlName="firstName">
+          <mat-error *ngIf="profileForm.get('firstName')?.invalid">Nome obrigatório</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Sobrenome</mat-label>
+          <input matInput formControlName="lastName">
+          <mat-error *ngIf="profileForm.get('lastName')?.invalid">Sobrenome obrigatório</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>E-mail</mat-label>
+          <input matInput [value]="profile.email" disabled>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="saving">
+          {{ saving ? 'Salvando...' : 'Salvar alterações' }}
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

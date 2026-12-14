@@ -120,7 +120,7 @@ export class CheckoutPayment implements OnInit {
       next: (order) => {
         this.submitting = false;
         this.checkoutService.clearState();
-        this.router.navigate(['/orders', order.id]);
+        this.router.navigate(['/account/orders', order.id]);
       },
       error: (err) => {
         this.submitting = false;

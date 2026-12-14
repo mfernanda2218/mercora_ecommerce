@@ -46,18 +46,36 @@ export const routes: Routes = [
     ]
   },
   {
-    path: 'orders',
+    path: 'account',
     canActivate: [authGuard],
+    loadComponent: () => import('./features/account/pages/account-layout/account-layout').then(m => m.AccountLayout),
     children: [
       {
         path: '',
+        loadComponent: () => import('./features/account/pages/account-dashboard/account-dashboard').then(m => m.AccountDashboard)
+      },
+      {
+        path: 'profile',
+        loadComponent: () => import('./features/account/pages/account-profile/account-profile').then(m => m.AccountProfile)
+      },
+      {
+        path: 'addresses',
+        loadComponent: () => import('./features/account/pages/account-addresses/account-addresses').then(m => m.AccountAddresses)
+      },
+      {
+        path: 'orders',
         loadComponent: () => import('./features/orders/pages/order-list/order-list').then(m => m.OrderList)
       },
       {
-        path: ':id',
+        path: 'orders/:id',
         loadComponent: () => import('./features/orders/pages/order-detail/order-detail').then(m => m.OrderDetail)
       }
     ]
+  },
+  {
+    path: 'orders',
+    redirectTo: '/account/orders',
+    pathMatch: 'full'
   },
   {
     path: 'admin/products',

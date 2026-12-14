@@ -45,6 +45,14 @@ export class AuthService {
     return this.currentUserSubject.value;
   }
 
+  updateCurrentUser(updates: Partial<AuthResponse>): void {
+    const current = this.currentUserSubject.value;
+    if (!current) return;
+    const updated = { ...current, ...updates };
+    localStorage.setItem(this.storageKey, JSON.stringify(updated));
+    this.currentUserSubject.next(updated);
+  }
+
   private loadStoredUser(): AuthResponse | null {
     try {
       const raw = localStorage.getItem(this.storageKey);

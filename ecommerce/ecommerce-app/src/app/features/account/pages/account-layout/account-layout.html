@@ -1,0 +1,16 @@
+<div class="account-container">
+  <h2>Minha Conta</h2>
+
+  <div class="account-layout">
+    <nav class="account-nav">
+      <a routerLink="/account" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/account/profile" routerLinkActive="active">Perfil</a>
+      <a routerLink="/account/addresses" routerLinkActive="active">Endereços</a>
+      <a routerLink="/account/orders" routerLinkActive="active">Pedidos</a>
+    </nav>
+
+    <div class="account-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

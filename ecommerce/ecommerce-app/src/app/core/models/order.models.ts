@@ -45,6 +45,12 @@ export interface Order {
   createdAt?: string;
 }
 
+export interface OrderStats {
+  totalOrders: number;
+  inProgressOrders: number;
+  deliveredOrders: number;
+}
+
 export interface PlaceOrderRequest {
   addressId: string;
   shippingMethod?: string;
