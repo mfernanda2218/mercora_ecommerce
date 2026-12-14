@@ -1,0 +1,49 @@
+.admin-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 1.75rem;
+  }
+}
+
+.admin-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.admin-nav {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  a {
+    padding: 10px 14px;
+    border-radius: 6px;
+    color: #333;
+    text-decoration: none;
+
+    &:hover {
+      background-color: #f0f2ff;
+    }
+
+    &.active {
+      background-color: #1a237e;
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+}
+
+.admin-content {
+  flex: 1;
+  width: 100%;
+}

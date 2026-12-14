@@ -1,1 +1,55 @@
-<p>admin-product-form works!</p>
+<div class="product-form-page">
+  <h3>{{ isEditing ? 'Editar Produto' : 'Novo Produto' }}</h3>
+
+  <div *ngIf="loading" class="muted">Carregando...</div>
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+
+  <mat-card *ngIf="!loading" class="form-card">
+    <mat-card-content>
+      <form [formGroup]="productForm" (ngSubmit)="save()" class="product-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nome</mat-label>
+          <input matInput formControlName="name">
+          <mat-error *ngIf="productForm.get('name')?.invalid">Nome obrigatório (mín. 3 caracteres)</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Descrição</mat-label>
+          <textarea matInput formControlName="description" rows="4"></textarea>
+          <mat-error *ngIf="productForm.get('description')?.invalid">Descrição obrigatória</mat-error>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Preço (R$)</mat-label>
+            <input matInput type="number" formControlName="price" min="0" step="0.01">
+            <mat-error *ngIf="productForm.get('price')?.invalid">Preço inválido</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Estoque</mat-label>
+            <input matInput type="number" formControlName="stock" min="0">
+            <mat-error *ngIf="productForm.get('stock')?.invalid">Estoque inválido</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Categoria</mat-label>
+            <mat-select formControlName="categoryId">
+              <mat-option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="productForm.get('categoryId')?.invalid">Categoria obrigatória</mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-slide-toggle formControlName="active">Produto ativo</mat-slide-toggle>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="saving">
+            {{ saving ? 'Salvando...' : 'Salvar' }}
+          </button>
+          <a mat-stroked-button routerLink="/admin/products">Cancelar</a>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

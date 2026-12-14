@@ -13,6 +13,10 @@ import { AuthService } from './core/services/auth.service';
 export class App {
   title = 'ecommerce-app';
 
+  get isAdmin(): boolean {
+    return this.authService.getCurrentUser()?.roles?.includes('ROLE_ADMIN') ?? false;
+  }
+
   constructor(
     public authService: AuthService,
     private router: Router

@@ -1,0 +1,17 @@
+<div class="admin-container">
+  <h2>Administração</h2>
+
+  <div class="admin-layout">
+    <nav class="admin-nav">
+      <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/admin/products" routerLinkActive="active">Produtos</a>
+      <a routerLink="/admin/categories" routerLinkActive="active">Categorias</a>
+      <a routerLink="/admin/orders" routerLinkActive="active">Pedidos</a>
+      <a routerLink="/admin/users" routerLinkActive="active">Usuários</a>
+    </nav>
+
+    <div class="admin-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

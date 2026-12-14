@@ -1,0 +1,50 @@
+.product-form-page {
+  h3 {
+    margin: 0 0 16px;
+    font-size: 1.3rem;
+  }
+}
+
+.muted {
+  color: #888;
+}
+
+.alert-error {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: #ffebee;
+  color: #c62828;
+  margin-bottom: 16px;
+}
+
+.form-card {
+  padding: 16px;
+  max-width: 720px;
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  mat-form-field {
+    flex: 1;
+    min-width: 160px;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}

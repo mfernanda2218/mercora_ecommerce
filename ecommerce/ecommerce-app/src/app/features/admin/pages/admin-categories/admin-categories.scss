@@ -1,0 +1,60 @@
+.admin-categories {
+  h3 {
+    margin: 0 0 16px;
+    font-size: 1.3rem;
+  }
+}
+
+.alert-error {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: #ffebee;
+  color: #c62828;
+  margin-bottom: 16px;
+}
+
+.form-card {
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.category-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  mat-form-field {
+    flex: 1;
+    min-width: 160px;
+  }
+}
+
+.grow-2 {
+  flex: 2;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.categories-table {
+  width: 100%;
+  background: #fff;
+}
+
+.muted {
+  color: #888;
+}
+
+.empty-box {
+  padding: 24px;
+  text-align: center;
+  color: #888;
+}

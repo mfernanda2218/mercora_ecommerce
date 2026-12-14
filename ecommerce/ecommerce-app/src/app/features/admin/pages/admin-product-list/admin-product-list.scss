@@ -1,0 +1,75 @@
+.admin-products {
+  h3 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.loading-box {
+  padding: 40px;
+  text-align: center;
+  color: #666;
+}
+
+.empty-box {
+  padding: 32px;
+  text-align: center;
+  color: #888;
+}
+
+.alert-error {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: #ffebee;
+  color: #c62828;
+  margin-bottom: 16px;
+}
+
+.products-table {
+  width: 100%;
+  background: #fff;
+}
+
+.thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+
+  &.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee;
+    color: #999;
+  }
+}
+
+.low-stock {
+  color: #c62828;
+  font-weight: 700;
+}
+
+.status-chip {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  &.status-ok {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  &.status-error {
+    background-color: #ffebee;
+    color: #c62828;
+  }
+}

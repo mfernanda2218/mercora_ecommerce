@@ -1,0 +1,74 @@
+<div class="admin-dashboard">
+  <div *ngIf="loading" class="loading-box">Carregando dashboard...</div>
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+
+  <ng-container *ngIf="!loading && dashboard">
+    <div class="stats-grid">
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <span class="stat-value">{{ dashboard.revenue | currency:'BRL' }}</span>
+          <span class="stat-label">Faturamento</span>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <span class="stat-value">{{ dashboard.totalOrders }}</span>
+          <span class="stat-label">Pedidos</span>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <span class="stat-value">{{ dashboard.totalCustomers }}</span>
+          <span class="stat-label">Clientes</span>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <span class="stat-value">{{ dashboard.averageTicket | currency:'BRL' }}</span>
+          <span class="stat-label">Ticket médio</span>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="dashboard-grid">
+      <mat-card class="panel-card">
+        <mat-card-header>
+          <mat-card-title>Produtos mais vendidos</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p *ngIf="dashboard.topProducts.length === 0" class="muted">Sem vendas registradas.</p>
+          <div *ngFor="let p of dashboard.topProducts" class="list-row">
+            <span>{{ p.productName }}</span>
+            <span class="row-value">{{ p.quantitySold }} un.</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="panel-card">
+        <mat-card-header>
+          <mat-card-title>Estoque baixo (≤ 5 un.)</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p *ngIf="dashboard.lowStockProducts.length === 0" class="muted">Todos os produtos com estoque saudável.</p>
+          <div *ngFor="let p of dashboard.lowStockProducts" class="list-row">
+            <span>{{ p.name }}</span>
+            <span class="row-value warn">{{ p.stock }} un. — {{ p.price | currency:'BRL' }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="panel-card">
+        <mat-card-header>
+          <mat-card-title>Pedidos por status</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p *ngIf="statusRows.length === 0" class="muted">Nenhum pedido ainda.</p>
+          <div *ngFor="let row of statusRows" class="list-row">
+            <span>{{ row.status | orderStatus }}</span>
+            <span class="row-value">{{ row.count }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </ng-container>
+</div>

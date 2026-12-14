@@ -1,0 +1,79 @@
+<div class="admin-orders">
+  <h3>Pedidos</h3>
+
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+  <div *ngIf="loading" class="muted">Carregando pedidos...</div>
+  <div *ngIf="!loading && orders.length === 0" class="empty-box">Nenhum pedido encontrado.</div>
+
+  <table *ngIf="!loading && orders.length > 0" mat-table [dataSource]="orders" class="orders-table">
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>Pedido</th>
+      <td mat-cell *matCellDef="let o">#{{ o.id.substring(0, 8) }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="customer">
+      <th mat-header-cell *matHeaderCellDef>Cliente</th>
+      <td mat-cell *matCellDef="let o">
+        <div>{{ o.customerName }}</div>
+        <div class="muted small">{{ o.customerEmail }}</div>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="date">
+      <th mat-header-cell *matHeaderCellDef>Data</th>
+      <td mat-cell *matCellDef="let o">{{ o.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="items">
+      <th mat-header-cell *matHeaderCellDef>Itens</th>
+      <td mat-cell *matCellDef="let o">{{ o.items.length }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="total">
+      <th mat-header-cell *matHeaderCellDef>Total</th>
+      <td mat-cell *matCellDef="let o">{{ o.total | currency:'BRL' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let o">
+        <span [class]="'status-chip ' + statusClass(o.status)">
+          {{ o.status | orderStatus }}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Ações</th>
+      <td mat-cell *matCellDef="let o">
+        <mat-form-field appearance="outline" class="status-select">
+          <mat-select [value]="o.status" (selectionChange)="updateStatus(o, $event.value)">
+            <mat-option *ngFor="let s of statuses" [value]="s">{{ s | orderStatus }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button mat-icon-button (click)="toggleDetails(o.id)" [title]="expandedOrderId === o.id ? 'Recolher' : 'Ver itens'">
+          <mat-icon>{{ expandedOrderId === o.id ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <div *ngFor="let o of orders" class="order-details" [class.hidden]="expandedOrderId !== o.id">
+    <ng-container *ngIf="expandedOrderId === o.id">
+      <div class="detail-items">
+        <div *ngFor="let item of o.items" class="detail-item">
+          <span>{{ item.productName }} — {{ item.quantity }}x {{ item.unitPrice | currency:'BRL' }}</span>
+          <span>{{ item.subtotal | currency:'BRL' }}</span>
+        </div>
+        <div class="detail-totals">
+          <span>Subtotal: {{ o.subtotal | currency:'BRL' }}</span>
+          <span>Frete: {{ o.shippingCost | currency:'BRL' }}</span>
+          <strong>Total: {{ o.total | currency:'BRL' }}</strong>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

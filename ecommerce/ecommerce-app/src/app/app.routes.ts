@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
   {
@@ -78,12 +79,44 @@ export const routes: Routes = [
     pathMatch: 'full'
   },
   {
-    path: 'admin/products',
-    loadComponent: () => import('./features/admin/pages/admin-product-list/admin-product-list').then(m => m.AdminProductList)
-  },
-  {
-    path: 'admin/products/new',
-    loadComponent: () => import('./features/admin/pages/admin-product-form/admin-product-form').then(m => m.AdminProductForm)
+    path: 'admin',
+    canActivate: [authGuard, adminGuard],
+    loadComponent: () => import('./features/admin/pages/admin-layout/admin-layout').then(m => m.AdminLayout),
+    children: [
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./features/admin/pages/admin-dashboard/admin-dashboard').then(m => m.AdminDashboardPage)
+      },
+      {
+        path: 'products',
+        loadComponent: () => import('./features/admin/pages/admin-product-list/admin-product-list').then(m => m.AdminProductList)
+      },
+      {
+        path: 'products/new',
+        loadComponent: () => import('./features/admin/pages/admin-product-form/admin-product-form').then(m => m.AdminProductForm)
+      },
+      {
+        path: 'products/:id/edit',
+        loadComponent: () => import('./features/admin/pages/admin-product-form/admin-product-form').then(m => m.AdminProductForm)
+      },
+      {
+        path: 'categories',
+        loadComponent: () => import('./features/admin/pages/admin-categories/admin-categories').then(m => m.AdminCategories)
+      },
+      {
+        path: 'orders',
+        loadComponent: () => import('./features/admin/pages/admin-orders/admin-orders').then(m => m.AdminOrders)
+      },
+      {
+        path: 'users',
+        loadComponent: () => import('./features/admin/pages/admin-users/admin-users').then(m => m.AdminUsers)
+      },
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      }
+    ]
   },
   {
     path: '',

@@ -1,0 +1,76 @@
+.admin-dashboard {
+  h3 {
+    margin: 0 0 16px;
+  }
+}
+
+.loading-box {
+  padding: 40px;
+  text-align: center;
+  color: #666;
+}
+
+.alert-error {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: #ffebee;
+  color: #c62828;
+  margin-bottom: 16px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 20px 12px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a237e;
+}
+
+.stat-label {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.panel-card {
+  padding: 8px;
+}
+
+.list-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.row-value {
+  font-weight: 600;
+
+  &.warn {
+    color: #c62828;
+  }
+}
+
+.muted {
+  color: #888;
+}
