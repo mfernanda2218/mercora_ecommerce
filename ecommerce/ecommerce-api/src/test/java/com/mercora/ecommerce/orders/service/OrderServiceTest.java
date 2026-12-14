@@ -215,6 +215,47 @@ class OrderServiceTest {
     }
 
     @Test
+    void shouldUpdateOrderStatusForAdmin() {
+        Order order = Order.builder()
+                .id(UUID.randomUUID())
+                .user(user)
+                .address(address)
+                .status(OrderStatus.PAID)
+                .subtotal(new BigDecimal("400.00"))
+                .shippingCost(new BigDecimal("15.00"))
+                .total(new BigDecimal("415.00"))
+                .items(new ArrayList<>())
+                .build();
+
+        when(orderRepository.findById(order.getId())).thenReturn(Optional.of(order));
+        when(orderRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
+
+        com.mercora.ecommerce.orders.dto.UpdateOrderStatusRequest request =
+                new com.mercora.ecommerce.orders.dto.UpdateOrderStatusRequest();
+        request.setStatus("shipped");
+
+        com.mercora.ecommerce.orders.dto.AdminOrderResponse response =
+                orderService.updateOrderStatus(order.getId(), request);
+
+        assertEquals(OrderStatus.SHIPPED, response.getStatus());
+        assertEquals("cliente@mercora.com", response.getCustomerEmail());
+        verify(orderRepository).save(order);
+    }
+
+    @Test
+    void shouldRejectInvalidOrderStatusForAdmin() {
+        Order order = Order.builder().id(UUID.randomUUID()).user(user).build();
+        when(orderRepository.findById(order.getId())).thenReturn(Optional.of(order));
+
+        com.mercora.ecommerce.orders.dto.UpdateOrderStatusRequest request =
+                new com.mercora.ecommerce.orders.dto.UpdateOrderStatusRequest();
+        request.setStatus("FOO");
+
+        assertThrows(OrderValidationException.class,
+                () -> orderService.updateOrderStatus(order.getId(), request));
+    }
+
+    @Test
     void shouldReturnUserOrders() {
         Order order = Order.builder()
                 .id(UUID.randomUUID())

@@ -8,10 +8,12 @@ import com.mercora.ecommerce.cart.repository.CartRepository;
 import com.mercora.ecommerce.checkout.dto.CheckoutSummaryRequest;
 import com.mercora.ecommerce.checkout.dto.CheckoutSummaryResponse;
 import com.mercora.ecommerce.checkout.service.CheckoutService;
+import com.mercora.ecommerce.orders.dto.AdminOrderResponse;
 import com.mercora.ecommerce.orders.dto.OrderItemResponse;
 import com.mercora.ecommerce.orders.dto.OrderRequest;
 import com.mercora.ecommerce.orders.dto.OrderResponse;
 import com.mercora.ecommerce.orders.dto.OrderStatsResponse;
+import com.mercora.ecommerce.orders.dto.UpdateOrderStatusRequest;
 import com.mercora.ecommerce.orders.entity.Order;
 import com.mercora.ecommerce.orders.entity.OrderItem;
 import com.mercora.ecommerce.orders.entity.OrderStatus;
@@ -121,6 +123,37 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
+    public List<AdminOrderResponse> getAllOrdersAdmin() {
+        return orderRepository.findAllByOrderByCreatedAtDesc().stream()
+                .map(this::toAdminOrderResponse)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public AdminOrderResponse getAdminOrderById(UUID orderId) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new OrderValidationException("Pedido não encontrado"));
+        return toAdminOrderResponse(order);
+    }
+
+    @Transactional
+    public AdminOrderResponse updateOrderStatus(UUID orderId, UpdateOrderStatusRequest request) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new OrderValidationException("Pedido não encontrado"));
+
+        OrderStatus newStatus;
+        try {
+            newStatus = OrderStatus.valueOf(request.getStatus().trim().toUpperCase());
+        } catch (Exception e) {
+            throw new OrderValidationException("Status de pedido inválido: " + request.getStatus());
+        }
+
+        order.setStatus(newStatus);
+        orderRepository.save(order);
+        return toAdminOrderResponse(order);
+    }
+
+    @Transactional(readOnly = true)
     public OrderStatsResponse getOrderStats(User user) {
         return OrderStatsResponse.builder()
                 .totalOrders(orderRepository.countByUserId(user.getId()))
@@ -189,6 +222,26 @@ public class OrderService {
                 .shippingCost(order.getShippingCost())
                 .total(order.getTotal())
                 .payment(payment != null ? toPaymentResponse(payment) : null)
+                .createdAt(order.getCreatedAt())
+                .build();
+    }
+
+    private AdminOrderResponse toAdminOrderResponse(Order order) {
+        User customer = order.getUser();
+        String customerName = customer != null
+                ? (customer.getFirstName() + " " + customer.getLastName()).trim()
+                : "";
+
+        return AdminOrderResponse.builder()
+                .id(order.getId())
+                .status(order.getStatus())
+                .customerName(customerName)
+                .customerEmail(customer != null ? customer.getEmail() : null)
+                .items(order.getItems().stream().map(this::toOrderItemResponse).toList())
+                .shippingName(order.getShippingName())
+                .subtotal(order.getSubtotal())
+                .shippingCost(order.getShippingCost())
+                .total(order.getTotal())
                 .createdAt(order.getCreatedAt())
                 .build();
     }
