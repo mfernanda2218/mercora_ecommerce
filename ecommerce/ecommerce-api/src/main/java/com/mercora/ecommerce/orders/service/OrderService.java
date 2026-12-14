@@ -11,6 +11,7 @@ import com.mercora.ecommerce.checkout.service.CheckoutService;
 import com.mercora.ecommerce.orders.dto.OrderItemResponse;
 import com.mercora.ecommerce.orders.dto.OrderRequest;
 import com.mercora.ecommerce.orders.dto.OrderResponse;
+import com.mercora.ecommerce.orders.dto.OrderStatsResponse;
 import com.mercora.ecommerce.orders.entity.Order;
 import com.mercora.ecommerce.orders.entity.OrderItem;
 import com.mercora.ecommerce.orders.entity.OrderStatus;
@@ -33,6 +34,8 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 import java.util.UUID;
+
+import static java.util.Set.of;
 
 @Service
 @RequiredArgsConstructor
@@ -115,6 +118,16 @@ public class OrderService {
                 .map(order -> toOrderResponse(order,
                         paymentRepository.findByOrderId(order.getId()).orElse(null)))
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public OrderStatsResponse getOrderStats(User user) {
+        return OrderStatsResponse.builder()
+                .totalOrders(orderRepository.countByUserId(user.getId()))
+                .inProgressOrders(orderRepository.countByUserIdAndStatusIn(user.getId(),
+                        of(OrderStatus.PENDING, OrderStatus.PAID, OrderStatus.PROCESSING, OrderStatus.SHIPPED)))
+                .deliveredOrders(orderRepository.countByUserIdAndStatus(user.getId(), OrderStatus.DELIVERED))
+                .build();
     }
 
     @Transactional(readOnly = true)

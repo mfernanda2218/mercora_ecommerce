@@ -3,6 +3,7 @@ package com.mercora.ecommerce.orders.controller;
 import com.mercora.ecommerce.auth.dto.MessageResponse;
 import com.mercora.ecommerce.orders.dto.OrderRequest;
 import com.mercora.ecommerce.orders.dto.OrderResponse;
+import com.mercora.ecommerce.orders.dto.OrderStatsResponse;
 import com.mercora.ecommerce.orders.exception.OrderValidationException;
 import com.mercora.ecommerce.orders.service.OrderService;
 import com.mercora.ecommerce.users.entity.User;
@@ -37,6 +38,11 @@ public class OrderController {
         } catch (OrderValidationException ex) {
             return ResponseEntity.badRequest().body(new MessageResponse(ex.getMessage()));
         }
+    }
+
+    @GetMapping("/stats")
+    public ResponseEntity<OrderStatsResponse> getOrderStats() {
+        return ResponseEntity.ok(orderService.getOrderStats(getAuthenticatedUser()));
     }
 
     @GetMapping
