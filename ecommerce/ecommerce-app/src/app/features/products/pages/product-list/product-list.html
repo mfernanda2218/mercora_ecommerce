@@ -26,7 +26,7 @@
 
   <div class="product-grid">
     <mat-card class="product-card" *ngFor="let product of filteredProducts">
-      <img mat-card-image *ngIf="product.images?.length; else placeholder" [src]="product.images[0].url" [alt]="product.name">
+      <img mat-card-image *ngIf="product.images.length; else placeholder" [src]="product.images[0].url" [alt]="product.name">
       <ng-template #placeholder>
         <img mat-card-image src="https://via.placeholder.com/200" alt="Placeholder">
       </ng-template>

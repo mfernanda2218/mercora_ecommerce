@@ -12,8 +12,8 @@
     <div *ngIf="cart.items.length > 0" class="cart-content">
       <div class="cart-items">
         <mat-card class="cart-item" *ngFor="let item of cart.items">
-          <img *ngIf="item.product.images?.length" [src]="item.product.images[0].url" [alt]="item.product.name">
-          <img *ngIf="!item.product.images?.length" src="https://via.placeholder.com/100" alt="Placeholder">
+          <img *ngIf="item.product.images.length" [src]="item.product.images[0].url" [alt]="item.product.name">
+          <img *ngIf="!item.product.images.length" src="https://via.placeholder.com/100" alt="Placeholder">
           
           <div class="item-details">
             <h4 routerLink="/products/{{item.product.id}}">{{item.product.name}}</h4>

@@ -1,6 +1,6 @@
 <div class="product-detail-container" *ngIf="product; else loadingOrError">
   <div class="product-image-section">
-    <img *ngIf="product.images?.length; else placeholder" [src]="product.images[0].url" [alt]="product.name">
+    <img *ngIf="product.images.length; else placeholder" [src]="product.images[0].url" [alt]="product.name">
     <ng-template #placeholder>
       <img src="https://via.placeholder.com/500" alt="Placeholder">
     </ng-template>
@@ -8,7 +8,7 @@
   
   <div class="product-info-section">
     <h2>{{product.name}}</h2>
-    <span class="category-badge">{{product.category?.name}}</span>
+    <span class="category-badge">{{product.category.name}}</span>
     
     <div class="price-section">
       <h3>{{product.price | currency:'BRL'}}</h3>
