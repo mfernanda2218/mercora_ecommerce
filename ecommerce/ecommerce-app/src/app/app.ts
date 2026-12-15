@@ -12,6 +12,7 @@ import { AuthService } from './core/services/auth.service';
 })
 export class App {
   title = 'ecommerce-app';
+  currentYear = new Date().getFullYear();
 
   get isAdmin(): boolean {
     return this.authService.getCurrentUser()?.roles?.includes('ROLE_ADMIN') ?? false;

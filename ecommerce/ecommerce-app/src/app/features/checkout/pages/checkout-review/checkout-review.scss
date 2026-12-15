@@ -12,14 +12,14 @@
 .loading-box {
   padding: 40px;
   text-align: center;
-  color: #666;
+  color: var(--ink-soft);
 }
 
 .alert-error {
   padding: 16px;
-  border-radius: 6px;
-  background-color: #ffebee;
-  color: #c62828;
+  border-radius: 4px;
+  background-color: #F5E2DE;
+  color: #A33A2E;
   margin-bottom: 20px;
 }
 
@@ -58,7 +58,7 @@
   align-items: center;
   gap: 16px;
   padding: 12px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--line);
 
   &:last-child {
     border-bottom: none;
@@ -75,7 +75,7 @@
     flex: 1;
 
     .subline {
-      color: #666;
+      color: var(--ink-soft);
       font-size: 0.9rem;
       margin-top: 4px;
     }
@@ -83,7 +83,7 @@
 
   .item-subtotal {
     font-weight: 700;
-    color: #333;
+    color: var(--brown);
   }
 }
 
@@ -105,7 +105,7 @@
   &.total {
     font-size: 1.35rem;
     font-weight: 700;
-    color: #1a237e;
+    color: var(--wine);
     margin-top: 16px;
   }
 }

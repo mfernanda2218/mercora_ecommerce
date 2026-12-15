@@ -12,13 +12,13 @@
 .loading-box {
   padding: 40px;
   text-align: center;
-  color: #666;
+  color: var(--ink-soft);
 }
 
 .empty-box {
   padding: 48px 20px;
   text-align: center;
-  color: #666;
+  color: var(--ink-soft);
 
   p {
     margin-bottom: 16px;
@@ -28,8 +28,8 @@
 .alert-error {
   padding: 14px 16px;
   border-radius: 6px;
-  background-color: #ffebee;
-  color: #c62828;
+  background-color: #F5E2DE;
+  color: #A33A2E;
   margin-bottom: 16px;
 }
 
@@ -62,18 +62,18 @@
   font-weight: 600;
 
   &.status-ok {
-    background-color: #e8f5e9;
-    color: #2e7d32;
+    background-color: #E6E9D4;
+    color: #4C5A33;
   }
 
   &.status-pending {
-    background-color: #fff8e1;
-    color: #f57f17;
+    background-color: #F7ECD8;
+    color: #9A5B1E;
   }
 
   &.status-error {
-    background-color: #ffebee;
-    color: #c62828;
+    background-color: #F5E2DE;
+    color: #A33A2E;
   }
 }
 

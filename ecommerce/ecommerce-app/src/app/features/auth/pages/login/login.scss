@@ -1,13 +1,23 @@
 .auth-container {
   display: flex;
   justify-content: center;
-  padding: 50px 20px;
+  padding: 60px 20px;
 }
 
 .auth-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   padding: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.auth-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: var(--wine);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
 }
 
 .auth-form {
@@ -28,12 +38,12 @@
   font-size: 0.95rem;
 
   &.error {
-    background-color: #ffebee;
-    color: #c62828;
+    background-color: #F5E2DE;
+    color: #A33A2E;
   }
 
   &.success {
-    background-color: #e8f5e9;
-    color: #2e7d32;
+    background-color: #E6E9D4;
+    color: #4C5A33;
   }
 }

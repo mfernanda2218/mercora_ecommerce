@@ -27,16 +27,20 @@
 
   a {
     padding: 10px 14px;
-    border-radius: 6px;
-    color: #333;
+    border-radius: 4px;
+    color: var(--brown);
     text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 
     &:hover {
-      background-color: #f0f2ff;
+      background-color: var(--cream-dark);
     }
 
     &.active {
-      background-color: #1a237e;
+      background-color: var(--wine);
       color: #fff;
       font-weight: 600;
     }

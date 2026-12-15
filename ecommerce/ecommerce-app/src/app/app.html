@@ -19,3 +19,16 @@
 <main class="main-content">
   <router-outlet></router-outlet>
 </main>
+
+<footer class="app-footer">
+  <div class="footer-brand">Mercora</div>
+  <div class="footer-tagline">Peças e produtos selecionados com curadoria vintage.</div>
+  <nav class="footer-links">
+    <a routerLink="/products">Catálogo</a>
+    <a routerLink="/cart">Carrinho</a>
+    <a *ngIf="authService.isAuthenticated()" routerLink="/account/orders">Pedidos</a>
+    <a *ngIf="authService.isAuthenticated()" routerLink="/account">Minha conta</a>
+    <a routerLink="/login">Entrar</a>
+  </nav>
+  <div class="footer-copy">© {{ currentYear }} Mercora E-Commerce</div>
+</footer>

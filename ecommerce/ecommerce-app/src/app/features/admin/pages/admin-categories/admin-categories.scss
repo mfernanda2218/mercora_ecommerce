@@ -8,8 +8,8 @@
 .alert-error {
   padding: 12px 14px;
   border-radius: 6px;
-  background-color: #ffebee;
-  color: #c62828;
+  background-color: #F5E2DE;
+  color: #A33A2E;
   margin-bottom: 16px;
 }
 
@@ -50,11 +50,11 @@
 }
 
 .muted {
-  color: #888;
+  color: var(--ink-soft);
 }
 
 .empty-box {
   padding: 24px;
   text-align: center;
-  color: #888;
+  color: var(--ink-soft);
 }

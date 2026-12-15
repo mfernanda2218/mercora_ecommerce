@@ -21,7 +21,7 @@
 
     <p class="description">{{product.description}}</p>
 
-    <button mat-raised-color="primary" class="add-to-cart-btn" [disabled]="product.stock === 0" (click)="addToCart()">
+    <button mat-raised-button color="primary" class="add-to-cart-btn" [disabled]="product.stock === 0" (click)="addToCart()">
       <mat-icon>shopping_cart</mat-icon> Adicionar ao Carrinho
     </button>
   </div>

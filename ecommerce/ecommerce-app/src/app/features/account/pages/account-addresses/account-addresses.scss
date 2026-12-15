@@ -15,26 +15,26 @@
 .alert-error {
   padding: 12px 14px;
   border-radius: 6px;
-  background-color: #ffebee;
-  color: #c62828;
+  background-color: #F5E2DE;
+  color: #A33A2E;
   margin-bottom: 16px;
 }
 
 .alert-success {
   padding: 12px 14px;
   border-radius: 6px;
-  background-color: #e8f5e9;
-  color: #2e7d32;
+  background-color: #E6E9D4;
+  color: #4C5A33;
   margin-bottom: 16px;
 }
 
 .empty-box {
   padding: 24px;
-  color: #888;
+  color: var(--ink-soft);
 }
 
 .muted {
-  color: #888;
+  color: var(--ink-soft);
 }
 
 .address-grid {
@@ -54,7 +54,7 @@
 
 .address-sub {
   margin-top: 6px;
-  color: #555;
+  color: var(--ink-soft);
   line-height: 1.4;
   font-size: 0.9rem;
 }

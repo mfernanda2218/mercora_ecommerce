@@ -7,22 +7,22 @@
 .loading-box {
   padding: 40px;
   text-align: center;
-  color: #666;
+  color: var(--ink-soft);
 }
 
 .alert-error {
   padding: 14px 16px;
   border-radius: 6px;
-  background-color: #ffebee;
-  color: #c62828;
+  background-color: #F5E2DE;
+  color: #A33A2E;
   margin-bottom: 16px;
 }
 
 .alert-success {
   padding: 14px 16px;
   border-radius: 6px;
-  background-color: #e8f5e9;
-  color: #2e7d32;
+  background-color: #E6E9D4;
+  color: #4C5A33;
   margin-bottom: 16px;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .order-date {
-  color: #666;
+  color: var(--ink-soft);
   margin: 4px 0 0;
 }
 
@@ -51,18 +51,18 @@
   white-space: nowrap;
 
   &.status-ok {
-    background-color: #e8f5e9;
-    color: #2e7d32;
+    background-color: #E6E9D4;
+    color: #4C5A33;
   }
 
   &.status-pending {
-    background-color: #fff8e1;
-    color: #f57f17;
+    background-color: #F7ECD8;
+    color: #9A5B1E;
   }
 
   &.status-error {
-    background-color: #ffebee;
-    color: #c62828;
+    background-color: #F5E2DE;
+    color: #A33A2E;
   }
 }
 
@@ -103,7 +103,7 @@
   padding: 10px 0;
 
   & + & {
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -117,7 +117,7 @@
 }
 
 .item-qty {
-  color: #666;
+  color: var(--ink-soft);
   font-size: 0.85rem;
 }
 
@@ -133,12 +133,12 @@
 
 .address-block {
   margin: 8px 0 0;
-  color: #444;
+  color: var(--ink-soft);
   line-height: 1.5;
 }
 
 .muted {
-  color: #888;
+  color: var(--ink-soft);
 }
 
 .summary-line {
@@ -149,7 +149,7 @@
   &.total {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #1a237e;
+    color: var(--wine);
     margin-top: 14px;
   }
 }

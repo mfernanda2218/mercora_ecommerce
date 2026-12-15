@@ -1,10 +1,9 @@
 .cart-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 40px 24px;
 
   h2 {
-    font-size: 2rem;
     margin-bottom: 30px;
   }
 }
@@ -13,12 +12,13 @@
   text-align: center;
   padding: 50px;
   font-size: 1.2rem;
-  color: #666;
+  color: var(--ink-soft);
 }
 
 .cart-content {
   display: flex;
-  gap: 30px;
+  gap: 32px;
+  align-items: flex-start;
 
   @media (max-width: 768px) {
     flex-direction: column;
@@ -29,38 +29,43 @@
   flex: 2;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 16px;
 }
 
 .cart-item {
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 15px;
-  
+  padding: 16px;
+
   img {
     width: 100px;
     height: 100px;
     object-fit: contain;
     margin-right: 20px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--cream-dark);
+    padding: 6px;
   }
 
   .item-details {
     flex: 1;
 
     h4 {
-      margin: 0 0 10px;
-      font-size: 1.1rem;
+      margin: 0 0 8px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
       cursor: pointer;
-      color: #3f51b5;
-      
+      color: var(--wine);
+
       &:hover {
         text-decoration: underline;
       }
     }
 
     .price {
-      color: #777;
+      color: var(--ink-soft);
       margin-bottom: 10px;
     }
 
@@ -68,10 +73,10 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      
+
       span {
-        font-weight: bold;
-        font-size: 1.1rem;
+        font-weight: 600;
+        font-size: 1.05rem;
       }
     }
   }
@@ -83,9 +88,9 @@
     gap: 15px;
 
     .subtotal {
-      font-size: 1.2rem;
-      font-weight: bold;
-      color: #e91e63;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--wine);
       margin: 0;
     }
   }
@@ -93,19 +98,21 @@
 
 .cart-summary {
   flex: 1;
+  min-width: 300px;
 
   .summary-row {
     display: flex;
     justify-content: space-between;
-    font-size: 1.2rem;
-    margin-top: 15px;
+    font-size: 1.1rem;
+    margin-top: 14px;
 
     &.total {
-      font-weight: bold;
+      font-weight: 700;
       font-size: 1.5rem;
-      color: #333;
-      border-top: 1px solid #ddd;
-      padding-top: 15px;
+      font-family: 'DM Serif Display', serif;
+      color: var(--wine);
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
     }
   }
 

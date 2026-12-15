@@ -1,1 +1,95 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+/* ============================================================
+   Mercora — Identidade Vintage Modern
+   Paleta: creme, vinho, verde oliva, laranja queimado, marrom
+   ============================================================ */
+:root {
+  --cream: #F5F0E6;
+  --wine: #713B3B;
+  --olive: #697052;
+  --terracotta: #C87545;
+  --brown: #342B25;
+
+  --cream-dark: #EDE6D6;
+  --wine-dark: #5C2E2E;
+  --wine-light: #8A4B4B;
+  --olive-light: #8A9168;
+  --terracotta-light: #D9956B;
+  --ink-soft: #5C5247;
+  --line: #D8CDB8;
+
+  /* Material 3 system tokens */
+  --mat-sys-primary: var(--wine);
+  --mat-sys-on-primary: var(--cream);
+  --mat-sys-primary-container: #E4CFC8;
+  --mat-sys-on-primary-container: var(--wine-dark);
+  --mat-sys-secondary: var(--olive);
+  --mat-sys-on-secondary: var(--cream);
+  --mat-sys-secondary-container: #DDE0CB;
+  --mat-sys-on-secondary-container: #3E4429;
+  --mat-sys-tertiary: var(--terracotta);
+  --mat-sys-on-tertiary: var(--cream);
+  --mat-sys-tertiary-container: #F2DCC8;
+  --mat-sys-on-tertiary-container: #6E3A1E;
+  --mat-sys-surface: var(--cream);
+  --mat-sys-surface-dim: var(--cream-dark);
+  --mat-sys-surface-bright: #FBF7EE;
+  --mat-sys-surface-container-lowest: #FFFFFF;
+  --mat-sys-surface-container-low: #F7F1E4;
+  --mat-sys-surface-container: #F1EAD9;
+  --mat-sys-surface-container-high: #EBE3D0;
+  --mat-sys-surface-container-highest: #E4DAC4;
+  --mat-sys-on-surface: var(--brown);
+  --mat-sys-on-surface-variant: var(--ink-soft);
+  --mat-sys-outline: #A89880;
+  --mat-sys-outline-variant: var(--line);
+  --mat-sys-error: #A33A2E;
+  --mat-sys-on-error: var(--cream);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--cream);
+  color: var(--brown);
+}
+
+h1, h2, h3, h4, h5, h6,
+.mat-mdc-card-title,
+.mat-mdc-card-subtitle {
+  font-family: 'DM Serif Display', serif;
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: var(--wine);
+}
+
+/* Seleção de texto na paleta */
+::selection {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+/* Scrollbar discreta no tema */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--olive);
+}
