@@ -1,0 +1,182 @@
+# Mercora — E-commerce
+
+E-commerce de portfólio com catálogo de produtos, carrinho, checkout, pedidos,
+área do cliente e painel administrativo. Monólito modular: API REST em
+Spring Boot + frontend em Angular, persistência em PostgreSQL com migrations
+versionadas via Flyway.
+
+## Stack
+
+**Backend** (`ecommerce/ecommerce-api`)
+
+- Java 21, Spring Boot 4.1
+- Spring Web (REST API), Spring Data JPA / Hibernate
+- Spring Security + JWT (autenticação stateless)
+- Bean Validation, Lombok, Maven
+- PostgreSQL + Flyway
+
+**Frontend** (`ecommerce/ecommerce-app`)
+
+- Angular 21, TypeScript, SCSS
+- Angular Router com guards (`authGuard`, `adminGuard`)
+- Reactive Forms, RxJS, HTTP Interceptors
+- Vitest (testes unitários)
+
+**Infraestrutura**
+
+- Git + GitHub
+- GitHub Actions (CI: `mvn test` e `ng test`/`ng build` a cada push/PR na `main`)
+- Sem Docker — execução local direta
+
+## Funcionalidades
+
+- **Catálogo**: listagem e detalhe de produtos e categorias (público)
+- **Autenticação**: registro e login com JWT; roles `ROLE_CUSTOMER` e `ROLE_ADMIN`
+- **Carrinho**: adicionar, atualizar quantidade e remover itens
+- **Checkout**: endereço de entrega, opções de frete (Padrão/Express/Retirada) e
+  pagamento simulado (PIX, boleto, cartão de crédito)
+- **Pedidos**: criação com recálculo de totais no servidor, baixa de estoque,
+  listagem e detalhe na área do cliente
+- **Área do cliente** (`/account`): dashboard com estatísticas, perfil,
+  endereços e pedidos
+- **Admin** (`/admin`, apenas `ROLE_ADMIN`): dashboard com faturamento, ticket
+  médio, top produtos, estoque baixo e pedidos por status; CRUD de produtos e
+  categorias; gestão de pedidos (troca de status) e listagem de usuários
+
+### Pagamento simulado
+
+O pagamento não é integrado a gateway real. Regras de simulação:
+
+- PIX e boleto: sempre aprovados
+- Cartão de crédito: aprovado, **exceto** se o número terminar em `0000`
+  (simula recusa)
+- Pedido recusado fica com status `PAYMENT_FAILED`, sem baixa de estoque
+
+## Estrutura
+
+```text
+mercora_ecommerce/
+├── ecommerce/
+│   ├── ecommerce-api/          # API Spring Boot
+│   │   └── src/main/java/com/mercora/ecommerce/
+│   │       ├── addresses/      # Endereços do cliente
+│   │       ├── admin/          # Dashboard e gestão admin
+│   │       ├── auth/           # Login e registro (JWT)
+│   │       ├── cart/           # Carrinho de compras
+│   │       ├── categories/     # Categorias
+│   │       ├── checkout/       # Resumo e frete do checkout
+│   │       ├── orders/         # Pedidos e itens
+│   │       ├── payments/       # Pagamento simulado
+│   │       ├── products/       # Produtos e imagens
+│   │       ├── reviews/        # (estrutura reservada)
+│   │       ├── security/       # JWT, filtro e configuração de segurança
+│   │       └── users/          # Usuários e roles
+│   │   └── src/main/resources/db/migration/  # Flyway V1–V5
+│   └── ecommerce-app/          # Frontend Angular
+│       └── src/app/
+│           ├── core/           # models, services, guards, interceptors
+│           └── features/       # auth, products, cart, checkout, orders,
+│                               # account, admin
+├── .github/workflows/ci.yml    # Pipeline de CI
+└── nootas.md                   # Roadmap do projeto (não versionado)
+```
+
+## Pré-requisitos
+
+- JDK 21+
+- Maven 3.9+
+- Node.js 22+ e npm 11+
+- PostgreSQL rodando localmente com banco `ecommerce`
+
+## Como executar
+
+### 1. Banco de dados
+
+Crie o banco (se ainda não existir):
+
+```sql
+CREATE DATABASE ecommerce;
+```
+
+O Flyway aplica as migrations `V1`–`V5` automaticamente na primeira subida da API.
+
+### 2. Backend
+
+```bash
+cd ecommerce/ecommerce-api
+mvn spring-boot:run
+```
+
+A API sobe em `http://localhost:8080`.
+
+As credenciais do datasource ficam em `src/main/resources/application.properties`
+(`postgres`/`postgres` por padrão). Para usar outra senha **sem versionar
+segredos**, crie `src/main/resources/application-local.properties` (já
+ignorado pelo Git) com:
+
+```properties
+spring.datasource.password=SUA_SENHA
+```
+
+e rode com o profile `local`:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=local
+```
+
+### 3. Frontend
+
+Em outro terminal:
+
+```bash
+cd ecommerce/ecommerce-app
+npm install   # primeira vez
+npm start     # ou: ng serve
+```
+
+O app sobe em `http://localhost:4200` e faz proxy de `/api` para
+`localhost:8080` (configurado em `proxy.conf.json`).
+
+### 4. Acesso administrativo
+
+Para acessar `/admin`, o usuário precisa da role `ROLE_ADMIN`. Após criar um
+usuário pelo cadastro, promova-o no banco:
+
+```sql
+INSERT INTO user_roles (user_id, role_id)
+SELECT u.id, r.id FROM users u, roles r
+WHERE u.email = 'seu@email.com' AND r.name = 'ROLE_ADMIN';
+```
+
+(confirme os nomes das tabelas/colunas em `V1__init.sql` se necessário)
+
+## Testes
+
+```bash
+# Backend (17 testes unitários de services/regras de negócio)
+cd ecommerce/ecommerce-api
+mvn test
+
+# Com profile local (necessário para o contextLoads conectar no seu Postgres)
+SPRING_PROFILES_ACTIVE=local mvn test   # Linux/macOS/Git Bash
+$env:SPRING_PROFILES_ACTIVE="local"; mvn test   # PowerShell
+
+# Frontend (52 testes)
+cd ecommerce/ecommerce-app
+npx ng test --watch=false
+```
+
+## CI
+
+O workflow `.github/workflows/ci.yml` roda em push/PR para `main`:
+
+- **backend**: `mvn -B test` com serviço PostgreSQL do runner
+- **frontend**: `npm ci`, `ng test --watch=false` e `npm run build`
+
+## Convenções
+
+- Commits em Conventional Commits, em português (ex.: `feat(api): ...`,
+  `feat(app): ...`, `test(app): ...`, `ci: ...`)
+- Backend organizado em pacotes por domínio (`orders`, `payments`,
+  `checkout`, `admin`, ...)
+- Frontend organizado por feature em `src/app/features/`
