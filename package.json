@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "build": "npm run build:api && npm run build:app",
+    "build:api": "mvn -f ecommerce/ecommerce-api/pom.xml -q -DskipTests package",
+    "build:app": "npm --prefix ecommerce/ecommerce-app run build"
+  },
+  "dependencies": {
+    "@neon/config": "^1.16.0",
+    "@neon/env": "^2.1.27"
+  }
+}

@@ -124,6 +124,15 @@ e rode com o profile `local`:
 mvn spring-boot:run -Dspring-boot.run.profiles=local
 ```
 
+#### Neon (PostgreSQL gerenciado)
+
+O projeto está ligado a um branch Neon (`production`). `neon env pull` /
+`neon deploy` gravam `DATABASE_URL` e `DATABASE_URL_UNPOOLED` em `.env.local`
+(ignorado pelo Git). Se essas variáveis existirem — como env vars ou no
+`.env.local` da raiz ou da API — a API deriva datasource e Flyway delas
+automaticamente (pooler para queries, conexão direta para migrations), sem
+precisar de profile nem alterar `application.properties`.
+
 ### 3. Frontend
 
 Em outro terminal:
