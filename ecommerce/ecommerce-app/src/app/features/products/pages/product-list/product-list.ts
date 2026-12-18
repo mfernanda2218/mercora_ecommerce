@@ -1,8 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
-import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
@@ -10,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 
 import { ProductService } from '../../services/product.service';
 import { CategoryService } from '../../services/category.service';
+import { ProductCardComponent } from '../../../../shared/components/product-card/product-card';
 import { Product, Category } from '../../../../core/models/catalog.models';
 
 @Component({
@@ -17,13 +15,11 @@ import { Product, Category } from '../../../../core/models/catalog.models';
   standalone: true,
   imports: [
     CommonModule,
-    RouterModule,
-    MatCardModule,
-    MatButtonModule,
     MatInputModule,
     MatFormFieldModule,
     MatSelectModule,
-    FormsModule
+    FormsModule,
+    ProductCardComponent
   ],
   templateUrl: './product-list.html',
   styleUrls: ['./product-list.scss']

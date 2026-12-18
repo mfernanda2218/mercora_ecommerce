@@ -1,0 +1,18 @@
+<mat-card class="product-card" [routerLink]="['/products', product.id]">
+  <div class="image-wrapper">
+    <img *ngIf="product.images.length; else placeholder" [src]="product.images[0].url" [alt]="product.name">
+    <ng-template #placeholder>
+      <img src="https://via.placeholder.com/400x300/EDE6D6/713B3B?text=Mercora" [alt]="product.name">
+    </ng-template>
+    <span class="category-badge">{{ product.category.name }}</span>
+  </div>
+
+  <mat-card-content>
+    <h4 class="product-title">{{ product.name }}</h4>
+    <p class="product-price">{{ product.price | currency:'BRL' }}</p>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <span class="view-details">Ver detalhes →</span>
+  </mat-card-actions>
+</mat-card>

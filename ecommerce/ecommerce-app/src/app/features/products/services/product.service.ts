@@ -15,6 +15,14 @@ export class ProductService {
     return this.http.get<Product[]>(this.apiUrl);
   }
 
+  getLatestProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(`${this.apiUrl}/latest`);
+  }
+
+  getRecommendedProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(`${this.apiUrl}/recommended`);
+  }
+
   getProductById(id: string): Observable<Product> {
     return this.http.get<Product>(`${this.apiUrl}/${id}`);
   }

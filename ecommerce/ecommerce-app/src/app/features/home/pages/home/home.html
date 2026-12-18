@@ -1,0 +1,48 @@
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Nova coleção · Vintage Modern</span>
+    <h1>Peças com história,<br>estilo para o seu lar.</h1>
+    <p class="hero-subtitle">
+      Decoração, acessórios, papelaria e mesa &amp; cozinha selecionados
+      com curadoria para compor espaços cheios de personalidade.
+    </p>
+    <div class="hero-actions">
+      <a mat-raised-button color="primary" routerLink="/products">Ver catálogo completo</a>
+      <a mat-stroked-button routerLink="/products" fragment="latest">Ver lançamentos</a>
+    </div>
+  </div>
+</section>
+
+<section class="category-strip" *ngIf="categories.length">
+  <a class="category-chip" *ngFor="let cat of categories" [routerLink]="['/products']" [queryParams]="{ category: cat.id }">
+    {{ cat.name }}
+  </a>
+</section>
+
+<section class="home-section" id="latest">
+  <div class="section-header">
+    <h2>Lançamentos</h2>
+    <a class="section-link" routerLink="/products">Ver todos →</a>
+  </div>
+  <div class="product-row">
+    <app-product-card *ngFor="let product of latestProducts" [product]="product"></app-product-card>
+  </div>
+  <p class="empty-note" *ngIf="!latestProducts.length">Novidades chegando em breve.</p>
+</section>
+
+<section class="home-section">
+  <div class="section-header">
+    <h2>Peças recomendadas</h2>
+    <a class="section-link" routerLink="/products">Ver todos →</a>
+  </div>
+  <div class="product-row">
+    <app-product-card *ngFor="let product of recommendedProducts" [product]="product"></app-product-card>
+  </div>
+  <p class="empty-note" *ngIf="!recommendedProducts.length">Em breve você encontrará sugestões aqui.</p>
+</section>
+
+<section class="cta-banner">
+  <h2>Monte o seu cantinho vintage</h2>
+  <p>Explore o catálogo e encontre peças únicas para a sua casa.</p>
+  <a mat-raised-button color="primary" routerLink="/products">Explorar produtos</a>
+</section>

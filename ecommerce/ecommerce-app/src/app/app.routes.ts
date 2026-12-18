@@ -4,6 +4,10 @@ import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
   {
+    path: '',
+    loadComponent: () => import('./features/home/pages/home/home').then(m => m.Home)
+  },
+  {
     path: 'login',
     loadComponent: () => import('./features/auth/pages/login/login').then(m => m.LoginComponent)
   },
@@ -119,7 +123,7 @@ export const routes: Routes = [
     ]
   },
   {
-    path: '',
+    path: '**',
     redirectTo: '/products',
     pathMatch: 'full'
   }
