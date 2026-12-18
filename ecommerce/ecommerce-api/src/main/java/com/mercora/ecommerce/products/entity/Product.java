@@ -1,5 +1,6 @@
 package com.mercora.ecommerce.products.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.mercora.ecommerce.categories.entity.Category;
 import jakarta.persistence.*;
 import lombok.*;
@@ -45,6 +46,7 @@ public class Product {
     private Boolean active = true;
     
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference("product-images")
     @Builder.Default
     private List<ProductImage> images = new ArrayList<>();
 

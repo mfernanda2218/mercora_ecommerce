@@ -150,6 +150,23 @@ WHERE u.email = 'seu@email.com' AND r.name = 'ROLE_ADMIN';
 
 (confirme os nomes das tabelas/colunas em `V1__init.sql` se necessário)
 
+## Dados de demonstração (seed)
+
+A API popula o banco automaticamente na primeira inicialização com uma loja fictícia
+(4 categorias, 24 produtos, 9 usuários, ~11 endereços e 15 pedidos históricos).
+A seed é **idempotente**: executadas novas vezes não duplicam registros e dados
+cadastrados manualmente nunca são sobrescritos.
+
+Credenciais de demonstração (senha `mercora123` para todas):
+
+| Perfil | E-mail |
+|---|---|
+| Administrador | `admin@mercora.com` |
+| Clientes | `ana.souza@`, `bruno.lima@`, `carla.mendes@`, `diego.ferreira@`, `elisa.rocha@`, `felipe.alves@`, `gabriela.pinto@`, `henrique.cardoso@` — todos `@mercora.com` |
+
+Para desativar a seed, defina `mercora.seed.enabled=false` nas propriedades da API
+(ex.: `-Dmercora.seed.enabled=false` ou variável de ambiente `MERCORA_SEED_ENABLED=false`).
+
 ## Testes
 
 ```bash
