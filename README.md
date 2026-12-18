@@ -126,12 +126,47 @@ mvn spring-boot:run -Dspring-boot.run.profiles=local
 
 #### Neon (PostgreSQL gerenciado)
 
-O projeto está ligado a um branch Neon (`production`). `neon env pull` /
+O projeto está ligado ao Neon (`neon.ts` na raiz). `neon env pull` /
 `neon deploy` gravam `DATABASE_URL` e `DATABASE_URL_UNPOOLED` em `.env.local`
 (ignorado pelo Git). Se essas variáveis existirem — como env vars ou no
 `.env.local` da raiz ou da API — a API deriva datasource e Flyway delas
 automaticamente (pooler para queries, conexão direta para migrations), sem
 precisar de profile nem alterar `application.properties`.
+
+##### Ambientes: branches separados
+
+Recomendado manter um branch Neon por ambiente:
+
+- **`development`** — usado no desenvolvimento local. Para apontar o
+  `.env.local` para ele:
+
+  ```bash
+  neon env pull --branch development   # sobrescreve .env.local
+  ```
+
+- **`production`** — usado pelo Render. As credenciais **não** ficam em
+  arquivo: cadastre `DATABASE_URL` e `DATABASE_URL_UNPOOLED` desse branch
+  diretamente nas Environment Variables do serviço no painel do Render
+  (copie os valores em Neon Console → Connect, ou rode
+  `neon env pull --branch production` e copie sem commitar o arquivo).
+
+Sem `DATABASE_URL` configurada, a API cai no Postgres local de
+`application.properties` (ou na senha de `application-local.properties`
+com o profile `local`).
+
+##### Outras variáveis de ambiente
+
+| Variável | Onde | Obrigatória | Descrição |
+|---|---|---|---|
+| `DATABASE_URL` | Render / `.env.local` | sim (Neon) | Conexão pooler do branch do ambiente |
+| `DATABASE_URL_UNPOOLED` | Render / `.env.local` | sim (Neon) | Conexão direta, usada pelo Flyway |
+| `ECOMMERCE_APP_JWTSECRET` | Render / shell local | **sim** | Segredo JWT em **Base64** (`openssl rand -base64 64`). Sem ele a API não sobe. Use valores diferentes por ambiente. |
+| `MERCORA_SEED_ENABLED` | Render | recomendada | `false` em produção para não inserir os dados fictícios |
+| `SPRING_JPA_SHOW_SQL` | Render | recomendada | `false` em produção para silenciar o log de SQL |
+| `PORT` | Render | não | Injetada automaticamente pelo Render |
+
+> O segredo JWT **não** é versionado nem tem valor padrão: a aplicação
+> falha na inicialização se `ecommerce.app.jwtSecret` não estiver definida.
 
 ### 3. Frontend
 
