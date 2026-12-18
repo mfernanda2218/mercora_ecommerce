@@ -55,11 +55,19 @@ public class NeonEnvironmentPostProcessor implements EnvironmentPostProcessor {
 
         Map<String, Object> props = new LinkedHashMap<>();
         props.put("spring.datasource.url", app.url());
-        props.put("spring.datasource.username", app.username());
-        props.put("spring.datasource.password", app.password());
+        if (app.username() != null) {
+            props.put("spring.datasource.username", app.username());
+        }
+        if (app.password() != null) {
+            props.put("spring.datasource.password", app.password());
+        }
         props.put("spring.flyway.url", migrations.url());
-        props.put("spring.flyway.user", migrations.username());
-        props.put("spring.flyway.password", migrations.password());
+        if (migrations.username() != null) {
+            props.put("spring.flyway.user", migrations.username());
+        }
+        if (migrations.password() != null) {
+            props.put("spring.flyway.password", migrations.password());
+        }
 
         environment.getPropertySources().addAfter(
                 StandardEnvironment.SYSTEM_ENVIRONMENT_PROPERTY_SOURCE_NAME,
@@ -110,9 +118,15 @@ public class NeonEnvironmentPostProcessor implements EnvironmentPostProcessor {
     private record JdbcTarget(String url, String username, String password) {
 
         static JdbcTarget parse(String databaseUrl) {
-            URI uri = URI.create(databaseUrl);
-            if (uri.getHost() == null) {
-                throw new IllegalArgumentException("DATABASE_URL is not a valid postgres URL: " + databaseUrl);
+            URI uri;
+            try {
+                uri = URI.create(databaseUrl);
+            } catch (IllegalArgumentException e) {
+                throw invalidUrl();
+            }
+            if (uri.getHost() == null || uri.getScheme() == null
+                    || !uri.getScheme().regionMatches(true, 0, "postgres", 0, 8)) {
+                throw invalidUrl();
             }
 
             StringBuilder url = new StringBuilder("jdbc:postgresql://").append(uri.getHost());
@@ -134,8 +148,15 @@ public class NeonEnvironmentPostProcessor implements EnvironmentPostProcessor {
             return new JdbcTarget(url.toString(), username, password);
         }
 
+        private static IllegalArgumentException invalidUrl() {
+            // Não inclui a URL na mensagem: ela contém a senha do banco.
+            return new IllegalArgumentException(
+                    "DATABASE_URL inválida: esperado o formato postgresql://usuario:senha@host/banco");
+        }
+
         private static String decode(String value) {
-            return URLDecoder.decode(value, StandardCharsets.UTF_8);
+            // '+' é literal em userinfo; URLDecoder o trataria como espaço.
+            return URLDecoder.decode(value.replace("+", "%2B"), StandardCharsets.UTF_8);
         }
 
         // pgjdbc expects camelCase params; Neon URLs use snake_case.
