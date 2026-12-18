@@ -7,6 +7,7 @@ COPY .mvn .mvn
 COPY mvnw .
 COPY mvnw.cmd .
 
+RUN chmod +x mvnw
 RUN ./mvnw -q -B dependency:go-offline
 
 COPY src ./src
@@ -18,6 +19,6 @@ WORKDIR /app
 
 COPY --from=build /app/target/ecommerce-api-0.0.1-SNAPSHOT.jar app.jar
 
-EXPOSE 8080
+EXPOSE 10000
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
